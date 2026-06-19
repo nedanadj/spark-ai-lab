@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark — aiEDU Application</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#5B3FE8;--p-light:#EEEDFE;--p-mid:#AFA9EC;
+  --t:#0F9B76;--t-light:#E1F5EE;
+  --bg:#FAFAF9;--surf:#FFFFFF;
+  --bd:rgba(0,0,0,0.08);--bd2:rgba(0,0,0,0.14);
+  --tx:#111110;--tx2:#6B6B68;--tx3:#A8A8A4;
+  --fd:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;
+}
+body{font-family:var(--fb);background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 80px}
+
+.hdr{display:flex;align-items:center;gap:10px;padding:28px 0 24px;border-bottom:0.5px solid var(--bd);margin-bottom:40px}
+.lmark{width:34px;height:34px;background:var(--p);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lmark svg{width:18px;height:18px}
+.lname{font-family:var(--fd);font-size:18px;font-weight:700;letter-spacing:-0.4px}
+.lsub{font-size:11px;color:var(--tx2)}
+
+.intro{margin-bottom:48px}
+.eyebrow{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--p);background:var(--p-light);padding:3px 11px;border-radius:100px;margin-bottom:14px}
+.intro h1{font-family:var(--fd);font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-0.6px;margin-bottom:12px}
+.intro p{font-size:15px;color:var(--tx2);max-width:560px}
+
+.section{margin-bottom:44px}
+.section-label{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.section-num{width:28px;height:28px;border-radius:50%;background:var(--p);color:#fff;font-family:var(--fd);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section-label h2{font-family:var(--fd);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--tx3)}
+
+.card{background:var(--surf);border:0.5px solid var(--bd2);border-radius:20px;padding:28px 32px;margin-bottom:12px}
+.card p{font-size:15px;color:var(--tx);line-height:1.75;margin-bottom:16px}
+.card p:last-child{margin-bottom:0}
+
+.app-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--fd);font-size:14px;font-weight:600;color:var(--p);background:var(--p-light);border:0.5px solid var(--p-mid);border-radius:100px;padding:8px 18px;text-decoration:none;transition:opacity 0.15s;margin-bottom:20px}
+.app-link:hover{opacity:0.8}
+.app-link span{font-size:16px}
+
+.script-block{background:var(--bg);border:0.5px solid var(--bd);border-radius:12px;padding:20px 24px;margin-top:8px}
+.script-section{margin-bottom:24px}
+.script-section:last-child{margin-bottom:0}
+.script-head{font-family:var(--fd);font-size:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--t);margin-bottom:10px;padding-bottom:8px;border-bottom:0.5px solid var(--bd)}
+.script-section p{font-size:14px;color:var(--tx);line-height:1.75;margin-bottom:10px}
+.script-section p:last-child{margin-bottom:0}
+.script-note{font-size:12px;color:var(--tx3);font-style:italic;margin-bottom:8px}
+
+.divider{height:0.5px;background:var(--bd);margin:40px 0}
+
+.ft{text-align:center;font-size:12px;color:var(--tx3)}
+.ft a{color:var(--p);text-decoration:none;font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hdr">
+  <div class="lmark">
+    <svg viewBox="0 0 20 20" fill="none"><path d="M10 2L12.5 7.5H18L13.5 11L15.5 17L10 13.5L4.5 17L6.5 11L2 7.5H7.5L10 2Z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/></svg>
+  </div>
+  <div><div class="lname">Spark</div><div class="lsub">aiEDU Application — Product Manager, Fractional Independent Contractor</div></div>
+</header>
+
+<div class="intro">
+  <div class="eyebrow"><span>✦</span> application responses</div>
+  <h1>Three questions.<br>One platform that answers them.</h1>
+  <p>This page covers all three open application questions, including a link to the live product and a full video script walkthrough.</p>
+</div>
+
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">1</div>
+    <h2>Project interest and relevant experience</h2>
+  </div>
+  <div class="card">
+    <p>Project 1 excites me because it sits at the intersection of two things I care deeply about: making AI accessible to people who might otherwise be left behind, and building platforms that teach by doing rather than by reading. At Salesforce, I led the democratization of data and AI insights across technical and non-technical users through Tableau Next and Einstein Analytics, which is exactly the muscle this platform needs. I also built and shipped AI-augmented products at 3M, including NLP-based tools for healthcare professionals, where the challenge was always the same: make something powerful feel approachable. A learn-by-building community platform like vibecoding.aiedu.org is the kind of 0 to 1 product I thrive on, and coaching the aiEDU team through the process along the way is a genuine draw, not an afterthought.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">2</div>
+    <h2>Product built with AI</h2>
+  </div>
+  <div class="card">
+    <a class="app-link" href="https://nedanadj.github.io/spark-ai-lab" target="_blank"><span>✦</span> View Spark live</a>
+    <p>Spark is an AI literacy platform I built in a single day that directly mirrors the vision behind both aiEDU projects. I used AI at every stage of development, starting with concept validation where I used Claude to stress-test my product assumptions and challenge whether the MVP scope was right. I used AI to write and iterate on eight distinct prompt architectures across the student and educator tool modes, testing outputs across grade levels to verify they were age-appropriate and pedagogically sound. I used AI-assisted coding to build the entire frontend, which is the same vibecoding skill set central to Project 1. And I used AI to pressure-test the community and curriculum management features against the actual workflows described in the job posting before writing a single line of code. The product itself is a working demonstration of AI-augmented product development, not a description of it.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">3</div>
+    <h2>Product development process walkthrough</h2>
+  </div>
+  <div class="card">
+    <p style="font-size:13px;color:var(--tx3);margin-bottom:20px">Video recording in progress. Full narrated walkthrough script below.</p>
+
+    <div class="script-block">
+
+      <div class="script-section">
+        <div class="script-head">Who it's for</div>
+        <p>This is Spark, an AI literacy platform I built to directly reflect the vision behind both Project 1 and Project 2 at aiEDU. It has three parts: a learn-by-building experience, a community showcase, and an educator curriculum hub.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-head">The problem it solves</div>
+        <p>The gap in AI literacy tools today is not content, it's experience. Most platforms explain AI to students. Very few let students actually use it to think, build, and create alongside real problems they care about. And for educators, the barrier is time. Generating a lesson plan or discussion prompt that actually fits a specific grade level used to take 30 to 45 minutes of preparation. That's time most teachers simply don't have.</p>
+        <p>Spark solves both. For students, it's a thinking partner that meets them where they are. For educators, it's a resource generator and curriculum manager that gets them to ready-to-use content in under 60 seconds.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-head">Learn &amp; Build tab</div>
+        <p class="script-note">Navigate to the Learn &amp; Build tab on screen.</p>
+        <p>This is the student-facing experience. A student picks a challenge type, Brainstorm, Explain It, Build a Plan, or Debate It. Each one sends a completely different prompt architecture to the AI, so the response style changes depending on what kind of thinking they need.</p>
+        <p>You can see it's not just answering the question. It's pushing the student's thinking forward and ending with a follow-up question. The chips here, Go Deeper, Real Example, What Next, let the student continue the conversation without starting over. That multi-turn design was a deliberate choice to model how good AI prompting actually works.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-head">Community tab</div>
+        <p class="script-note">Click to Community tab.</p>
+        <p>This tab is the foundation for the community-building layer aiEDU envisions over time: shared projects, monthly competitions, and work showcases. Right now it surfaces example projects by students, educators, and partners, filterable by audience. The June challenge banner is a live example of how monthly competitions would surface at the top. The like and feedback mechanic is intentionally simple. It lowers the barrier for students to engage with each other's work without needing an account or a login flow on day one.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-head">Educator Hub tab</div>
+        <p class="script-note">Click to Educator Hub tab.</p>
+        <p>This tab maps directly to Project 2, replacing the current Curriculum Portal with something that's both a generator and a management system. An educator selects their resource type, grade level, and topic, and gets ready-to-use content in seconds.</p>
+        <p>Below the generator is the curriculum library, a filterable view of saved resources by status and grade level. This is the lightweight CMS layer. In a real build I would add tagging, partner-facing sharing permissions, and version history, but this prototype demonstrates the core workflow.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-head">How I built it and how AI was used throughout</div>
+        <p>I built Spark in a single day using AI at every stage of the process. I used Claude to pressure-test the product concept. I described the two projects and asked it to challenge my assumptions about what the MVP should include. I used AI to write and iterate on the prompt architecture for each of the eight tool modes across both tabs, testing outputs across grade levels to make sure they were actually age-appropriate. And I used AI-assisted coding to build the frontend itself, what the aiEDU team calls vibecoding, which is exactly the skill set Project 1 is looking for.</p>
+        <p>The product is itself an argument for the process. If I can build this in a day, imagine what your team can build in six months with the right PM coaching them through it.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-head">How I'd evaluate success and what I'd change</div>
+        <p>For a tool like this, I'd measure three things: response quality across grade levels, follow-up rate (are students using those chips to go deeper), and educator repeat use week over week.</p>
+        <p>The first thing I'd change is adding a lightweight teacher dashboard showing which topics generate the most student engagement. The second is user testing with actual students and educators before any feature expansion. Discovery before delivery, every time.</p>
+        <p>I'm ready to bring this same energy to aiEDU from day one.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<footer class="ft">
+  <p>Built with AI for <a href="https://aiedu.org" target="_blank">aiEDU.org</a> — making AI literacy equitable and accessible</p>
+</footer>
+
+</div>
+</body>
+</html>
