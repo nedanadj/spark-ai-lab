@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark — AI Literacy Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#5B3FE8;--p-light:#EEEDFE;--p-mid:#AFA9EC;
+  --t:#0F9B76;--t-light:#E1F5EE;
+  --a:#BA7517;--a-light:#FAEEDA;
+  --bg:#FAFAF9;--surf:#FFFFFF;
+  --bd:rgba(0,0,0,0.08);--bd2:rgba(0,0,0,0.14);
+  --tx:#111110;--tx2:#6B6B68;--tx3:#A8A8A4;
+  --r1:8px;--r2:12px;--r3:20px;--r4:28px;
+  --fd:'Space Grotesk',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;
+}
+body{font-family:var(--fb);background:var(--bg);color:var(--tx);min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 80px}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px;border-bottom:0.5px solid var(--bd);margin-bottom:24px}
+.logo{display:flex;align-items:center;gap:10px}
+.lmark{width:34px;height:34px;background:var(--p);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.lmark svg{width:18px;height:18px}
+.lname{font-family:var(--fd);font-size:19px;font-weight:700;letter-spacing:-0.4px}
+.lsub{font-size:11px;color:var(--tx2)}
+.nav{display:flex;background:var(--bd);border-radius:100px;padding:3px;gap:2px}
+.nb{font-family:var(--fb);font-size:12px;font-weight:500;padding:5px 14px;border-radius:100px;border:none;cursor:pointer;transition:all 0.18s;color:var(--tx2);background:transparent}
+.nb.on{background:var(--surf);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.view{display:none}.view.on{display:block}
+.eyebrow{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--p);background:var(--p-light);padding:3px 11px;border-radius:100px;margin-bottom:12px}
+h1.hero{font-family:var(--fd);font-size:27px;font-weight:700;line-height:1.2;letter-spacing:-0.5px;margin-bottom:9px}
+.herop{font-size:14px;color:var(--tx2);line-height:1.65;max-width:520px;margin-bottom:20px}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+.pill{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:4px 11px;border-radius:100px;border:0.5px solid var(--bd2);color:var(--tx2);background:var(--surf)}
+.pdot{width:5px;height:5px;border-radius:50%}
+.card{background:var(--surf);border:0.5px solid var(--bd2);border-radius:var(--r4);overflow:hidden;margin-bottom:18px}
+.chd{padding:18px 22px 14px;border-bottom:0.5px solid var(--bd)}
+.chd h2{font-family:var(--fd);font-size:15px;font-weight:600;margin-bottom:3px}
+.chd p{font-size:12px;color:var(--tx2);line-height:1.5}
+.cbd{padding:18px 22px 22px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:9px;margin-bottom:18px}
+.tc{padding:13px;border-radius:var(--r2);border:0.5px solid var(--bd);cursor:pointer;transition:all 0.15s;background:var(--bg)}
+.tc:hover,.tc.on{border-color:var(--p);background:var(--p-light)}
+.tci{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:7px}
+.tc h3{font-size:12px;font-weight:600;margin-bottom:2px}
+.tc p{font-size:11px;color:var(--tx2);line-height:1.4}
+.ia{position:relative;margin-bottom:11px}
+textarea{width:100%;font-family:var(--fb);font-size:13px;line-height:1.6;color:var(--tx);background:var(--bg);border:0.5px solid var(--bd2);border-radius:var(--r2);padding:12px 14px;resize:none;outline:none;transition:border-color 0.15s;min-height:90px}
+textarea:focus{border-color:var(--p)}
+textarea::placeholder{color:var(--tx3)}
+.cc{position:absolute;bottom:8px;right:11px;font-size:10px;color:var(--tx3)}
+select{width:100%;font-family:var(--fb);font-size:13px;color:var(--tx);background:var(--bg);border:0.5px solid var(--bd2);border-radius:var(--r1);padding:9px 12px;outline:none;cursor:pointer;margin-bottom:11px}
+select:focus{border-color:var(--p)}
+.brow{display:flex;gap:8px;align-items:center}
+.bp{font-family:var(--fb);font-size:13px;font-weight:600;color:#fff;background:var(--p);border:none;border-radius:100px;padding:9px 20px;cursor:pointer;transition:opacity 0.15s,transform 0.1s;display:flex;align-items:center;gap:5px}
+.bp:hover{opacity:0.88}.bp:active{transform:scale(0.97)}.bp:disabled{opacity:0.45;cursor:not-allowed}
+.bs{font-family:var(--fb);font-size:12px;font-weight:500;color:var(--tx2);background:transparent;border:0.5px solid var(--bd2);border-radius:100px;padding:8px 16px;cursor:pointer;transition:background 0.15s}
+.bs:hover{background:var(--bd)}
+.rarea{display:none;margin-top:14px;padding-top:14px;border-top:0.5px solid var(--bd)}
+.rarea.on{display:block}
+.rlabel{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--t);margin-bottom:9px}
+.rdot{width:5px;height:5px;border-radius:50%;background:var(--t);animation:pulse 1.4s infinite}
+.rdot.done{animation:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.rtxt{font-size:13px;line-height:1.75;color:var(--tx);white-space:pre-wrap}
+.rchips{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.rchip{font-family:var(--fb);font-size:11px;font-weight:500;padding:5px 13px;border-radius:100px;border:0.5px solid var(--bd2);background:var(--surf);cursor:pointer;color:var(--tx2);transition:all 0.15s}
+.rchip:hover{background:var(--p-light);border-color:var(--p);color:var(--p)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px}
+.sc{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--r2);padding:13px;text-align:center}
+.sn{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--p);display:block}
+.sl{font-size:10px;color:var(--tx2);font-weight:500;margin-top:2px}
+.ldots{display:inline-flex;gap:4px;align-items:center}
+.ldots span{width:4px;height:4px;border-radius:50%;background:white;animation:bonce 1s infinite}
+.ldots span:nth-child(2){animation-delay:0.15s}
+.ldots span:nth-child(3){animation-delay:0.3s}
+@keyframes bonce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:20px}
+.pcard{padding:16px;border-radius:var(--r2);border:0.5px solid var(--bd);background:var(--surf)}
+.pcard-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.pcard h3{font-size:13px;font-weight:600;margin-bottom:3px}
+.pcard p{font-size:11px;color:var(--tx2);line-height:1.5}
+.badge{font-size:10px;font-weight:600;padding:2px 9px;border-radius:100px;white-space:nowrap;margin-left:8px}
+.badge-p{background:var(--p-light);color:#3C3489}
+.badge-t{background:var(--t-light);color:#085041}
+.badge-a{background:var(--a-light);color:#633806}
+.like-row{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--bd)}
+.like-btn{font-family:var(--fb);font-size:11px;color:var(--tx2);background:transparent;border:0.5px solid var(--bd2);border-radius:100px;padding:4px 12px;cursor:pointer;transition:all 0.15s}
+.like-btn:hover{background:var(--p-light);border-color:var(--p);color:var(--p)}
+.like-count{font-size:11px;color:var(--tx3)}
+.contest-banner{background:var(--p-light);border:0.5px solid var(--p-mid);border-radius:var(--r2);padding:14px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.contest-banner h3{font-size:13px;font-weight:600;color:#3C3489;margin-bottom:2px}
+.contest-banner p{font-size:11px;color:#534AB7}
+.contest-btn{font-family:var(--fb);font-size:12px;font-weight:600;color:#fff;background:var(--p);border:none;border-radius:100px;padding:7px 16px;cursor:pointer;white-space:nowrap}
+.curr-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}
+.curr-card{background:var(--surf);border:0.5px solid var(--bd2);border-radius:var(--r2);padding:14px}
+.curr-tag{font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.curr-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.curr-meta{font-size:11px;color:var(--tx2);line-height:1.5}
+.curr-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--bd)}
+.curr-status{font-size:10px;font-weight:600;padding:2px 9px;border-radius:100px}
+.s-pub{background:var(--t-light);color:#085041}
+.s-draft{background:var(--a-light);color:#633806}
+.curr-btn{font-size:11px;color:var(--p);background:transparent;border:none;cursor:pointer;font-family:var(--fb);font-weight:500}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filt{font-family:var(--fb);font-size:11px;font-weight:500;padding:5px 13px;border-radius:100px;border:0.5px solid var(--bd2);background:var(--surf);cursor:pointer;color:var(--tx2);transition:all 0.15s}
+.filt.on,.filt:hover{background:var(--p-light);border-color:var(--p);color:var(--p)}
+.ft{text-align:center;padding-top:24px;border-top:0.5px solid var(--bd);margin-top:24px;font-size:11px;color:var(--tx3)}
+.ft a{color:var(--p);text-decoration:none;font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hdr">
+  <div class="logo">
+    <div class="lmark">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M10 2L12.5 7.5H18L13.5 11L15.5 17L10 13.5L4.5 17L6.5 11L2 7.5H7.5L10 2Z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/></svg>
+    </div>
+    <div><div class="lname">Spark</div><div class="lsub">AI Literacy Platform by aiEDU</div></div>
+  </div>
+  <div class="nav">
+    <button class="nb on" onclick="show('learn',this)">Learn &amp; Build</button>
+    <button class="nb" onclick="show('community',this)">Community</button>
+    <button class="nb" onclick="show('educator',this)">Educator Hub</button>
+  </div>
+</header>
+
+<div id="v-learn" class="view on">
+  <div class="eyebrow"><span>✦</span> learn by building</div>
+  <h1 class="hero">Build real things with AI.<br>Understand how it works.</h1>
+  <p class="herop">Pick a challenge, describe your idea, and use AI as your thinking partner — step by step. No prior experience needed.</p>
+  <div class="pills">
+    <div class="pill"><div class="pdot" style="background:var(--p)"></div>Students</div>
+    <div class="pill"><div class="pdot" style="background:var(--t)"></div>Educators</div>
+    <div class="pill"><div class="pdot" style="background:var(--a)"></div>Partners</div>
+  </div>
+  <div class="card">
+    <div class="chd"><h2>Choose your challenge</h2><p>Select a mode, then describe your idea or question below.</p></div>
+    <div class="cbd">
+      <div class="tgrid" id="learn-tools">
+        <div class="tc on" data-tool="brainstorm" onclick="selTool(this,'learn')">
+          <div class="tci" style="background:#EEEDFE">💡</div>
+          <h3>Brainstorm</h3><p>Generate and expand ideas</p>
+        </div>
+        <div class="tc" data-tool="explain" onclick="selTool(this,'learn')">
+          <div class="tci" style="background:var(--t-light)">🔍</div>
+          <h3>Explain it</h3><p>Break down any concept simply</p>
+        </div>
+        <div class="tc" data-tool="build" onclick="selTool(this,'learn')">
+          <div class="tci" style="background:#FAEEDA">🛠️</div>
+          <h3>Build a plan</h3><p>Turn your idea into action steps</p>
+        </div>
+        <div class="tc" data-tool="debate" onclick="selTool(this,'learn')">
+          <div class="tci" style="background:#FAECE7">⚖️</div>
+          <h3>Debate it</h3><p>Explore both sides of any issue</p>
+        </div>
+      </div>
+      <div class="ia">
+        <textarea id="learn-input" placeholder="Describe your idea, question, or problem..." maxlength="500" oninput="upcc(this,'learn-cc')"></textarea>
+        <span class="cc" id="learn-cc">0 / 500</span>
+      </div>
+      <div class="brow">
+        <button class="bp" id="learn-btn" onclick="submit('learn')"><span>Spark my thinking</span><span>✦</span></button>
+        <button class="bs" onclick="clr('learn')">Clear</button>
+      </div>
+      <div class="rarea" id="learn-resp">
+        <div class="rlabel"><div class="rdot" id="learn-dot"></div><span id="learn-lbl">Thinking...</span></div>
+        <div class="rtxt" id="learn-txt"></div>
+        <div class="rchips" id="learn-chips" style="display:none">
+          <button class="rchip" onclick="fu('learn','Go deeper on the most interesting idea')">Go deeper ✦</button>
+          <button class="rchip" onclick="fu('learn','Give me a real-world example')">Real example</button>
+          <button class="rchip" onclick="fu('learn','What should I try or build next?')">What next?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="v-community" class="view">
+  <div class="eyebrow"><span>✦</span> community</div>
+  <h1 class="hero">See what others are building.<br>Share your work.</h1>
+  <p class="herop">Browse projects from students, educators, and partners. Get inspired, give feedback, and enter monthly challenges.</p>
+  <div class="contest-banner">
+    <div>
+      <h3>June challenge: AI for good</h3>
+      <p>Build something that helps your community. Submissions open through June 30.</p>
+    </div>
+    <button class="contest-btn" onclick="alert('Challenge submission coming soon!')">Enter now</button>
+  </div>
+  <div class="filter-row">
+    <button class="filt on" onclick="filterProj(this,'all')">All</button>
+    <button class="filt" onclick="filterProj(this,'student')">Students</button>
+    <button class="filt" onclick="filterProj(this,'educator')">Educators</button>
+    <button class="filt" onclick="filterProj(this,'partner')">Partners</button>
+  </div>
+  <div class="proj-grid" id="proj-grid">
+    <div class="pcard" data-type="student">
+      <div class="pcard-top"><div><h3>Climate quiz generator</h3><p>Students enter a topic and get a 5-question AI quiz with explanations.</p></div><span class="badge badge-p">Student</span></div>
+      <div class="like-row"><button class="like-btn" onclick="like(this)">♡ Like</button><span class="like-count">14 likes</span></div>
+    </div>
+    <div class="pcard" data-type="educator">
+      <div class="pcard-top"><div><h3>Bias detector lesson</h3><p>A 50-min lesson plan on algorithmic bias built entirely with AI assistance.</p></div><span class="badge badge-t">Educator</span></div>
+      <div class="like-row"><button class="like-btn" onclick="like(this)">♡ Like</button><span class="like-count">31 likes</span></div>
+    </div>
+    <div class="pcard" data-type="student">
+      <div class="pcard-top"><div><h3>AI debate simulator</h3><p>Pick any topic. AI argues both sides. You decide who wins.</p></div><span class="badge badge-p">Student</span></div>
+      <div class="like-row"><button class="like-btn" onclick="like(this)">♡ Like</button><span class="like-count">22 likes</span></div>
+    </div>
+    <div class="pcard" data-type="partner">
+      <div class="pcard-top"><div><h3>Workforce readiness kit</h3><p>Partner-built resource for community college students entering AI-adjacent roles.</p></div><span class="badge badge-a">Partner</span></div>
+      <div class="like-row"><button class="like-btn" onclick="like(this)">♡ Like</button><span class="like-count">18 likes</span></div>
+    </div>
+    <div class="pcard" data-type="educator">
+      <div class="pcard-top"><div><h3>Prompt engineering 101</h3><p>An interactive intro to prompting for middle schoolers — no login needed.</p></div><span class="badge badge-t">Educator</span></div>
+      <div class="like-row"><button class="like-btn" onclick="like(this)">♡ Like</button><span class="like-count">27 likes</span></div>
+    </div>
+    <div class="pcard" data-type="student">
+      <div class="pcard-top"><div><h3>Job interview coach</h3><p>Practice answering interview questions with real-time AI feedback.</p></div><span class="badge badge-p">Student</span></div>
+      <div class="like-row"><button class="like-btn" onclick="like(this)">♡ Like</button><span class="like-count">39 likes</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="v-educator" class="view">
+  <div class="eyebrow"><span>✦</span> educator hub</div>
+  <h1 class="hero">Your curriculum,<br>AI-powered and organized.</h1>
+  <p class="herop">Generate ready-to-use lesson resources, manage your curriculum, and access partner-facing facilitation tools — all in one place.</p>
+  <div class="stats">
+    <div class="sc"><span class="sn">4</span><div class="sl">Resource types</div></div>
+    <div class="sc"><span class="sn">K–12</span><div class="sl">All grade levels</div></div>
+    <div class="sc"><span class="sn">&lt;60s</span><div class="sl">To generate</div></div>
+  </div>
+  <div class="card">
+    <div class="chd"><h2>Generate a lesson resource</h2><p>Select a resource type, grade level, and topic to get ready-to-use content.</p></div>
+    <div class="cbd">
+      <div class="tgrid" id="edu-tools">
+        <div class="tc on" data-tool="discussion" onclick="selTool(this,'edu')">
+          <div class="tci" style="background:#EEEDFE">💬</div>
+          <h3>Discussion prompts</h3><p>Spark classroom conversations</p>
+        </div>
+        <div class="tc" data-tool="lesson" onclick="selTool(this,'edu')">
+          <div class="tci" style="background:var(--t-light)">📋</div>
+          <h3>Lesson outline</h3><p>50-min structured plan</p>
+        </div>
+        <div class="tc" data-tool="activity" onclick="selTool(this,'edu')">
+          <div class="tci" style="background:#FAEEDA">🧪</div>
+          <h3>Student activity</h3><p>Hands-on project or exercise</p>
+        </div>
+        <div class="tc" data-tool="assess" onclick="selTool(this,'edu')">
+          <div class="tci" style="background:#FAECE7">📊</div>
+          <h3>Assessment ideas</h3><p>Check understanding creatively</p>
+        </div>
+      </div>
+      <select id="grade-sel">
+        <option value="">Select grade level</option>
+        <option value="K-2">K–2 (Ages 5–7)</option>
+        <option value="3-5">Grades 3–5 (Ages 8–10)</option>
+        <option value="6-8">Grades 6–8 (Ages 11–13)</option>
+        <option value="9-12">Grades 9–12 (Ages 14–18)</option>
+      </select>
+      <div class="ia">
+        <textarea id="edu-input" placeholder="Enter your topic or learning objective (e.g. 'How AI makes decisions', 'Bias in facial recognition')" maxlength="400" oninput="upcc(this,'edu-cc')" style="min-height:76px"></textarea>
+        <span class="cc" id="edu-cc">0 / 400</span>
+      </div>
+      <div class="brow">
+        <button class="bp" id="edu-btn" onclick="submit('edu')"><span>Generate resource</span><span>✦</span></button>
+        <button class="bs" onclick="clr('edu')">Clear</button>
+      </div>
+      <div class="rarea" id="edu-resp">
+        <div class="rlabel"><div class="rdot" id="edu-dot"></div><span id="edu-lbl">Generating...</span></div>
+        <div class="rtxt" id="edu-txt"></div>
+        <div class="rchips" id="edu-chips" style="display:none">
+          <button class="rchip" onclick="fu('edu','Make it more interactive and hands-on')">Make it interactive ✦</button>
+          <button class="rchip" onclick="fu('edu','Add extension activities for advanced students')">Extension activities</button>
+          <button class="rchip" onclick="fu('edu','Adapt this for English Language Learners')">Adapt for ELL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="chd"><h2>Curriculum library</h2><p>Browse, filter, and manage your saved curriculum resources.</p></div>
+    <div class="cbd">
+      <div class="filter-row">
+        <button class="filt on" onclick="filterCurr(this,'all')">All</button>
+        <button class="filt" onclick="filterCurr(this,'published')">Published</button>
+        <button class="filt" onclick="filterCurr(this,'draft')">Drafts</button>
+        <button class="filt" onclick="filterCurr(this,'6-8')">Grades 6–8</button>
+        <button class="filt" onclick="filterCurr(this,'9-12')">Grades 9–12</button>
+      </div>
+      <div class="curr-row" id="curr-lib">
+        <div class="curr-card" data-status="published" data-grade="6-8">
+          <div class="curr-tag">Discussion prompts</div>
+          <div class="curr-title">Introduction to AI decision-making</div>
+          <div class="curr-meta">Grades 6–8 · 4 prompts · Updated June 2025</div>
+          <div class="curr-foot"><span class="curr-status s-pub">Published</span><button class="curr-btn">Edit ↗</button></div>
+        </div>
+        <div class="curr-card" data-status="draft" data-grade="9-12">
+          <div class="curr-tag">Lesson outline</div>
+          <div class="curr-title">Bias and fairness in algorithms</div>
+          <div class="curr-meta">Grades 9–12 · 50 min · Updated May 2025</div>
+          <div class="curr-foot"><span class="curr-status s-draft">Draft</span><button class="curr-btn">Edit ↗</button></div>
+        </div>
+        <div class="curr-card" data-status="published" data-grade="9-12">
+          <div class="curr-tag">Student activity</div>
+          <div class="curr-title">Build your first prompt</div>
+          <div class="curr-meta">Grades 9–12 · 45 min · Updated June 2025</div>
+          <div class="curr-foot"><span class="curr-status s-pub">Published</span><button class="curr-btn">Edit ↗</button></div>
+        </div>
+        <div class="curr-card" data-status="draft" data-grade="6-8">
+          <div class="curr-tag">Assessment ideas</div>
+          <div class="curr-title">AI ethics reflection rubric</div>
+          <div class="curr-meta">Grades 6–8 · 4 methods · Updated April 2025</div>
+          <div class="curr-foot"><span class="curr-status s-draft">Draft</span><button class="curr-btn">Edit ↗</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="ft">
+  <p>Built with AI for <a href="https://aiedu.org" target="_blank">aiEDU.org</a> — making AI literacy equitable and accessible</p>
+</footer>
+</div>
+
+<script>
+let tools={learn:'brainstorm',edu:'discussion'};
+let hist={learn:[],edu:[]};
+
+function show(id,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('v-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+function selTool(el,mode){
+  const cont=mode==='learn'?'#learn-tools':'#edu-tools';
+  document.querySelectorAll(cont+' .tc').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  tools[mode]=el.dataset.tool;
+}
+
+function upcc(el,id){document.getElementById(id).textContent=el.value.length+' / '+el.maxLength}
+
+function clr(mode){
+  document.getElementById(mode+'-input').value='';
+  document.getElementById(mode==='learn'?'learn-cc':'edu-cc').textContent='0 / '+(mode==='learn'?500:400);
+  document.getElementById(mode+'-resp').classList.remove('on');
+  hist[mode]=[];
+}
+
+const learnP={
+  brainstorm:i=>`You are a creative AI thinking partner for a student. They want to brainstorm about: "${i}". Give 5 distinct imaginative ideas or angles. Be enthusiastic, use plain language, end with a thought-provoking question. Max 260 words.`,
+  explain:i=>`You are a patient teacher. A student wants to understand: "${i}". Explain clearly using one vivid analogy and concrete examples. Short paragraphs. End with a comprehension question. Max 260 words.`,
+  build:i=>`You are a project coach. A student wants to: "${i}". Create a practical 4-step action plan. Each step specific and energizing. End with encouragement. Max 260 words.`,
+  debate:i=>`You are a debate coach helping a student think critically. Topic: "${i}". Present 2 strong FOR and 2 strong AGAINST arguments. Balanced and fair. End with a question to help them form their view. Max 260 words.`
+};
+
+const eduP={
+  discussion:(t,g)=>`You are an experienced educator. Grade: ${g}. Topic: "${t}". Create 4 discussion questions that build critical thinking: an accessible opener, deeper analysis, one creative/hypothetical, and a reflection. Number them clearly. Max 280 words.`,
+  lesson:(t,g)=>`You are a curriculum designer. Grade: ${g}. Topic: "${t}". Create a 50-minute lesson outline: Learning objectives (2-3), Hook (5 min), Direct instruction (15 min), Guided practice (20 min), Student activity (5 min), Exit ticket question. Practical and grade-appropriate. Max 300 words.`,
+  activity:(t,g)=>`You are an innovative educator. Grade: ${g}. Topic: "${t}". Design one hands-on student activity. Include: Activity name, Purpose (1 sentence), Materials, Step-by-step instructions (4-5 steps), 2 discussion questions, and connection to AI literacy. Max 280 words.`,
+  assess:(t,g)=>`You are an assessment specialist. Grade: ${g}. Topic: "${t}". Suggest 4 creative assessment approaches: formative check, creative project, discussion-based option, reflection activity. For each: what you're assessing and how. Max 280 words.`
+};
+
+async function callAPI(messages){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages})
+  });
+  const d=await r.json();
+  return d.content?.map(b=>b.text||'').join('')||'';
+}
+
+async function submit(mode){
+  const inp=document.getElementById(mode+'-input').value.trim();
+  if(!inp)return;
+  const grade=mode==='edu'?document.getElementById('grade-sel').value:'';
+  if(mode==='edu'&&!grade){alert('Please select a grade level.');return;}
+  const btn=document.getElementById(mode+'-btn');
+  btn.disabled=true;
+  btn.innerHTML='<div class="ldots"><span></span><span></span><span></span></div>';
+  const ra=document.getElementById(mode+'-resp');
+  const rt=document.getElementById(mode+'-txt');
+  const dot=document.getElementById(mode+'-dot');
+  const lbl=document.getElementById(mode+'-lbl');
+  const chips=document.getElementById(mode+'-chips');
+  ra.classList.add('on');rt.textContent='';
+  dot.classList.remove('done');
+  lbl.textContent=mode==='learn'?'Thinking...':'Generating...';
+  chips.style.display='none';
+  const prompt=mode==='learn'?learnP[tools.learn](inp):eduP[tools.edu](inp,grade);
+  hist[mode]=[{role:'user',content:prompt}];
+  try{
+    const reply=await callAPI(hist[mode]);
+    hist[mode].push({role:'assistant',content:reply});
+    rt.textContent=reply;
+    dot.classList.add('done');
+    lbl.textContent=mode==='learn'?'Response':'Resource ready';
+    chips.style.display='flex';
+  }catch(e){rt.textContent='Something went wrong. Please try again.';}
+  btn.disabled=false;
+  btn.innerHTML=mode==='learn'?'<span>Spark my thinking</span><span>✦</span>':'<span>Generate resource</span><span>✦</span>';
+}
+
+async function fu(mode,prompt){
+  const h=hist[mode];if(!h.length)return;
+  const rt=document.getElementById(mode+'-txt');
+  const dot=document.getElementById(mode+'-dot');
+  const lbl=document.getElementById(mode+'-lbl');
+  const chips=document.getElementById(mode+'-chips');
+  dot.classList.remove('done');lbl.textContent='Following up...';chips.style.display='none';
+  const nh=[...h,{role:'user',content:prompt}];
+  try{
+    const reply=await callAPI(nh);
+    hist[mode]=[...nh,{role:'assistant',content:reply}];
+    rt.textContent=reply;
+    dot.classList.add('done');
+    lbl.textContent=mode==='learn'?'Response':'Resource ready';
+    chips.style.display='flex';
+  }catch(e){rt.textContent='Something went wrong. Please try again.';}
+}
+
+function filterProj(btn,type){
+  document.querySelectorAll('.filter-row .filt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('#proj-grid .pcard').forEach(c=>{
+    c.style.display=(type==='all'||c.dataset.type===type)?'block':'none';
+  });
+}
+
+function filterCurr(btn,val){
+  document.querySelectorAll('#v-educator .filter-row .filt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('#curr-lib .curr-card').forEach(c=>{
+    c.style.display=(val==='all'||c.dataset.status===val||c.dataset.grade===val)?'block':'none';
+  });
+}
+
+function like(btn){
+  const row=btn.parentElement;
+  const countEl=row.querySelector('.like-count');
+  const n=parseInt(countEl.textContent)+1;
+  countEl.textContent=n+' likes';
+  btn.textContent='♥ Liked';
+  btn.style.color='var(--p)';btn.style.borderColor='var(--p)';btn.style.background='var(--p-light)';
+  btn.disabled=true;
+}
+</script>
+</body>
+</html>
